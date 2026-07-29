@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>💫 مملكة القلب - Omema 💫</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cairo:wght@300;700&family=Playfair+Display:ital@1&family=Cinzel+Decorative:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            overflow: hidden;
+            background: #0a0515;
+            font-family: 'Cairo', sans-serif;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #loadingScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            background: radial-gradient(ellipse at center, #0a0515, #050208);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease;
+        }
+        #loadingScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loading-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d4af37;
+            animation: pulse 2.5s ease-in-out infinite;
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.25), 0 0 160px rgba(212, 175, 55, 0.1);
+            letter-spacing: 4px;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+        .loading-bar {
+            width: 220px;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 2px;
+            margin-top: 25px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.02);
+        }
+        .loading-progress {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #ff88aa, #d4af37);
+            background-size: 300% 100%;
+            animation: shimmer 2.5s linear infinite;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: 300% 0;
+            }
+            100% {
+                background-position: -300% 0;
+            }
+        }
+
+        #royalPage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background: radial-gradient(ellipse at center, #0a0515, #050208);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 2.5s cubic-bezier(0.77, 0, 0.18, 1);
+            opacity: 0;
+        }
+        #royalPage.visible {
+            opacity: 1;
+        }
+        #royalPage.hidden {
+            opacity: 0;
+            transform: scale(1.2);
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        .gate {
+            position: relative;
+            width: 58%;
+            max-width: 560px;
+            height: 55%;
+            max-height: 590px;
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            border-radius: 60px 60px 25px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at center, rgba(30, 15, 50, 0.25), rgba(10, 5, 20, 0.4));
+            animation: gatePulse 5s ease-in-out infinite alternate;
+            box-shadow: 0 0 120px rgba(212, 175, 55, 0.02), inset 0 0 120px rgba(212, 175, 55, 0.01);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes gatePulse {
+            0% {
+                box-shadow: 0 0 60px rgba(212, 175, 55, 0.01);
+                border-color: rgba(212, 175, 55, 0.05);
+            }
+            100% {
+                box-shadow: 0 0 180px rgba(212, 175, 55, 0.06);
+                border-color: rgba(212, 175, 55, 0.18);
+            }
+        }
+        .gate::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 62px 62px 27px 27px;
+            background: linear-gradient(45deg, #d4af37, transparent, #ff88aa, transparent, #d4af37);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: borderShimmer 8s linear infinite;
+            opacity: 0.15;
+        }
+        @keyframes borderShimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .gate-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.2rem;
+            color: #d4af37;
+            text-shadow: 0 0 80px rgba(212, 175, 55, 0.15), 0 0 160px rgba(212, 175, 55, 0.05);
+            z-index: 2;
+            animation: titleGlow 4s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+        }
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 40px rgba(212, 175, 55, 0.08);
+                transform: scale(1);
+            }
+            100% {
+                text-shadow: 0 0 120px rgba(212, 175, 55, 0.2);
+                transform: scale(1.02);
+            }
+        }
+
+        .gate-sub {
+            font-family: 'Cairo', sans-serif;
+            color: rgba(212, 175, 55, 0.2);
+            letter-spacing: 18px;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            z-index: 2;
+            font-weight: 300;
+        }
+
+        .btn {
+            margin-top: 40px;
+            padding: 22px 65px;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.2rem;
+            color: #d4af37;
+            background: transparent;
+            border: 2px solid rgba(212, 175, 55, 0.12);
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            z-index: 2;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #d4af37, transparent, #ff88aa, transparent);
+            background-size: 400% 400%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            animation: borderGlow 4s linear infinite;
+        }
+        @keyframes borderGlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .btn:hover::before {
+            opacity: 0.25;
+        }
+        .btn:hover {
+            color: #fff;
+            border-color: #d4af37;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.06);
+            transform: scale(1.05);
+        }
+
+        .gate-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .gate-particle {
+            position: absolute;
+            background: radial-gradient(circle, #d4af37, transparent);
+            border-radius: 50%;
+            animation: floatParticle 7s ease-in-out infinite alternate;
+        }
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-60px) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        #princessPage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 90;
+            background: radial-gradient(ellipse at center, #0a0515, #050208);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 2s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        #princessPage.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        #princessPage.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .princess-card {
+            position: relative;
+            width: 68%;
+            max-width: 660px;
+            padding: 55px 65px;
+            border: 2px solid rgba(212, 175, 55, 0.08);
+            border-radius: 50px;
+            background: radial-gradient(ellipse at center, rgba(30, 15, 50, 0.25), rgba(10, 5, 20, 0.4));
+            text-align: center;
+            box-shadow: 0 0 150px rgba(212, 175, 55, 0.01), inset 0 0 150px rgba(212, 175, 55, 0.01);
+            animation: cardPulse 5s ease-in-out infinite alternate;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes cardPulse {
+            0% {
+                box-shadow: 0 0 60px rgba(212, 175, 55, 0.005);
+                border-color: rgba(212, 175, 55, 0.04);
+            }
+            100% {
+                box-shadow: 0 0 180px rgba(212, 175, 55, 0.04);
+                border-color: rgba(212, 175, 55, 0.12);
+            }
+        }
+        .princess-card::before {
+            content: '👑';
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3.8rem;
+            filter: drop-shadow(0 0 50px rgba(212, 175, 55, 0.1));
+            animation: crownFloat 4s ease-in-out infinite;
+        }
+        @keyframes crownFloat {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0) rotate(-3deg);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-15px) rotate(3deg);
+            }
+        }
+
+        .princess-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, #d4af37, #ff88aa, #d4af37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: omemaShine 6s ease-in-out infinite;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.05));
+        }
+
+        @keyframes omemaShine {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .princess-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-style: italic;
+            color: #f5e6d3;
+            line-height: 2.4;
+            text-shadow: 0 0 80px rgba(255, 200, 150, 0.02);
+            letter-spacing: 1px;
+        }
+        .princess-message .highlight {
+            color: #d4af37;
+            font-weight: 700;
+        }
+        .princess-message .heart-gold {
+            color: #ff88aa;
+        }
+
+        .princess-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.2rem;
+            background: linear-gradient(135deg, #d4af37, #ff88aa, #d4af37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: omemaShine 6s ease-in-out infinite;
+            display: block;
+            margin-top: 10px;
+            filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.08));
+        }
+
+        .btn-princess {
+            margin-top: 35px;
+            padding: 18px 55px;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.1rem;
+            color: #d4af37;
+            background: transparent;
+            border: 2px solid rgba(212, 175, 55, 0.12);
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .btn-princess::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #d4af37, transparent, #ff88aa, transparent);
+            background-size: 400% 400%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            animation: borderGlow 4s linear infinite;
+        }
+        .btn-princess:hover::before {
+            opacity: 0.25;
+        }
+        .btn-princess:hover {
+            color: #fff;
+            border-color: #d4af37;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.06);
+            transform: scale(1.05);
+        }
+
+        #muteBtn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 200;
+            padding: 12px 18px;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+            border-radius: 50%;
+            color: #d4af37;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.01);
+        }
+        #muteBtn.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        #muteBtn:hover {
+            background: rgba(212, 175, 55, 0.06);
+            transform: scale(1.1);
+            box-shadow: 0 0 80px rgba(212, 175, 55, 0.03);
+        }
+
+        #indicator {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            color: rgba(212, 175, 55, 0.1);
+            font-size: 0.8rem;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 12px 32px;
+            border-radius: 40px;
+            transition: opacity 1s ease;
+            letter-spacing: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.015);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+        }
+        #indicator.show {
+            opacity: 1;
+        }
+        #indicator .ch {
+            color: #d4af37;
+            font-weight: 700;
+            display: block;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.05);
+        }
+        #indicator .desc {
+            color: rgba(212, 175, 55, 0.15);
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+        }
+
+        #finalScene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at center, rgba(20, 10, 40, 0.2), rgba(5, 2, 10, 0.85));
+        }
+        #finalScene.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .omema-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: omemaFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes omemaFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .omema-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.8rem;
+            background: linear-gradient(135deg, #d4af37, #ff88aa, #d4af37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: omemaShine 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 80px rgba(212, 175, 55, 0.12));
+            letter-spacing: 6px;
+        }
+
+        .omema-heart {
+            font-size: 3.8rem;
+            animation: heartBeat 1.8s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 50px rgba(255, 50, 100, 0.15));
+        }
+
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.15);
+            }
+        }
+
+        .omema-sub {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: rgba(255, 200, 220, 0.35);
+            letter-spacing: 12px;
+            margin-top: 5px;
+            animation: subFade 4s ease-in-out infinite;
+        }
+
+        @keyframes subFade {
+            0%,
+            100% {
+                opacity: 0.15;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .omema-sparkles {
+            display: flex;
+            gap: 22px;
+            margin-top: 15px;
+        }
+
+        .omema-sparkle {
+            font-size: 1.8rem;
+            animation: sparkleFloat 3s ease-in-out infinite;
+            opacity: 0.25;
+        }
+
+        .omema-sparkle:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .omema-sparkle:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        .omema-sparkle:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+        .omema-sparkle:nth-child(4) {
+            animation-delay: 1.8s;
+        }
+        .omema-sparkle:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes sparkleFloat {
+            0%,
+            100% {
+                transform: translateY(0) scale(0.8);
+                opacity: 0.15;
+            }
+            50% {
+                transform: translateY(-18px) scale(1.3);
+                opacity: 0.7;
+            }
+        }
+
+        .final-msg {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-style: italic;
+            text-align: center;
+            color: #f5e6d3;
+            padding: 25px 50px;
+            max-width: 90%;
+            background: rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 2px solid rgba(255, 200, 150, 0.015);
+            line-height: 2.2;
+            text-shadow: 0 0 100px rgba(255, 200, 150, 0.02);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .btn-restart {
+            margin-top: 25px;
+            padding: 14px 45px;
+            font-size: 0.9rem;
+            color: #f5e6d3;
+            background: transparent;
+            border: 2px solid rgba(255, 200, 150, 0.05);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.8s ease;
+            letter-spacing: 5px;
+            opacity: 0;
+            pointer-events: none;
+            font-family: 'Cairo', sans-serif;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .btn-restart.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .btn-restart:hover {
+            border-color: rgba(255, 200, 150, 0.12);
+            transform: scale(1.05);
+            box-shadow: 0 0 80px rgba(255, 200, 150, 0.02);
+        }
+
+        @media (max-width: 768px) {
+            .gate {
+                width: 85%;
+                height: 50%;
+            }
+            .gate-title {
+                font-size: 3.2rem;
+            }
+            .btn {
+                font-size: 1rem;
+                padding: 16px 40px;
+                letter-spacing: 6px;
+            }
+            .princess-card {
+                width: 88%;
+                padding: 35px 30px;
+            }
+            .princess-title {
+                font-size: 2.2rem;
+            }
+            .princess-message {
+                font-size: 1.3rem;
+            }
+            .princess-name {
+                font-size: 2.8rem;
+            }
+            .btn-princess {
+                font-size: 0.9rem;
+                padding: 14px 35px;
+                letter-spacing: 6px;
+            }
+            .omema-title {
+                font-size: 3.8rem;
+            }
+            .final-msg {
+                font-size: 1.8rem;
+                padding: 20px 30px;
+            }
+            .omema-sub {
+                font-size: 1.3rem;
+            }
+            #muteBtn {
+                font-size: 1.2rem;
+                padding: 10px 14px;
+                top: 15px;
+                right: 15px;
+            }
+        }
+        @media (max-width: 480px) {
+            .gate-title {
+                font-size: 2.4rem;
+            }
+            .btn {
+                font-size: 0.8rem;
+                padding: 14px 28px;
+                letter-spacing: 4px;
+            }
+            .gate {
+                width: 92%;
+                height: 45%;
+            }
+            .princess-card {
+                width: 94%;
+                padding: 25px 18px;
+            }
+            .princess-title {
+                font-size: 1.6rem;
+            }
+            .princess-message {
+                font-size: 1rem;
+            }
+            .princess-name {
+                font-size: 2.2rem;
+            }
+            .btn-princess {
+                font-size: 0.7rem;
+                padding: 12px 25px;
+                letter-spacing: 4px;
+            }
+            .omema-title {
+                font-size: 2.8rem;
+            }
+            .final-msg {
+                font-size: 1.4rem;
+                padding: 18px;
+            }
+            .omema-sub {
+                font-size: 1rem;
+                letter-spacing: 6px;
+            }
+            #muteBtn {
+                font-size: 1rem;
+                padding: 8px 12px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <div class="loading-title">✦ مملكة القلب ✦</div>
+        <div class="loading-bar"><div class="loading-progress"></div></div>
+    </div>
+
+    <div id="royalPage">
+        <div class="gate">
+            <div class="gate-particles" id="gateParticles"></div>
+            <div class="gate-title">مملكة القلب</div>
+            <div class="gate-sub">✦ إلى أبدية الحب ✦</div>
+            <button class="btn" id="launchBtn">✦ افتح البوابة ✦</button>
+        </div>
+    </div>
+
+    <div id="princessPage">
+        <div class="princess-card">
+            <div class="princess-title">✨ لكِ أيتها الأميرة ✨</div>
+            <div class="princess-message">
+                في كل نجمةٍ في هذا الكون<br>
+                هناك حكايةُ حبٍ تُروى<br>
+                ولكن حكايتنا...<br>
+                هي <span class="highlight">الأسطورة الوحيدة</span><br>
+                التي تستحق أن تُخلد<br>
+                <span class="heart-gold">❤️</span>
+                <span class="princess-name">Omema</span>
+                <span class="heart-gold">❤️</span>
+            </div>
+            <button class="btn-princess" id="princessBtn">✦ إلى رحلة الحب ✦</button>
+        </div>
+    </div>
+
+    <button id="muteBtn">🔊</button>
+
+    <div id="universeScene" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:10;background:#050208;"></div>
+
+    <div id="indicator">
+        <span class="ch" id="chText">الفصل الأول</span>
+        <span class="desc" id="chDesc">بداية الكون المظلم</span>
+    </div>
+
+    <div id="finalScene">
+        <div class="omema-container">
+            <div class="omema-title">Omema</div>
+            <div class="omema-sub">✦ قلبٌ يسكن في أبدية الحب ✦</div>
+            <div class="omema-sparkles">
+                <span class="omema-sparkle">✨</span>
+                <span class="omema-sparkle">💖</span>
+                <span class="omema-sparkle">✨</span>
+                <span class="omema-sparkle">💖</span>
+                <span class="omema-sparkle">✨</span>
+            </div>
+            <div style="font-size:2.8rem;margin-top:8px;"><span class="omema-heart">❤️</span></div>
+        </div>
+        <div class="final-msg">في كونٍ لا يُحصى بعدد نجومه...<br>وجد قلبي موطنه فيك.</div>
+        <button class="btn-restart" id="restartBtn">↩ العودة</button>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.bensound.com/bensound-music/bensound-romance.mp3" type="audio/mpeg">
+    </audio>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+        import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+        import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+        // =============================================
+        // 1. المشهد مع تحسين الأداء
+        // =============================================
+        const container = document.getElementById('universeScene');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x050208);
+
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0.5, 20);
+
+        const renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            powerPreference: "high-performance",
+            stencil: false,
+            depth: true
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        container.appendChild(renderer.domElement);
+
+        // =============================================
+        // 2. مؤثرات محسنة للأداء
+        // =============================================
+        const composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+
+        const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            0.6, 0.4, 0.15
+        );
+        composer.addPass(bloomPass);
+
+        composer.addPass(new OutputPass());
+
+        const fxaaPass = new ShaderPass(FXAAShader);
+        fxaaPass.uniforms['resolution'].value.set(1 / window.innerWidth, 1 / window.innerHeight);
+        composer.addPass(fxaaPass);
+
+        // =============================================
+        // 3. إضاءة محسنة
+        // =============================================
+        scene.add(new THREE.AmbientLight(0x221133, 0.3));
+
+        const mainLight = new THREE.DirectionalLight(0xd4af37, 0.6);
+        mainLight.position.set(5, 8, 12);
+        scene.add(mainLight);
+
+        const warmLight = new THREE.DirectionalLight(0xff88aa, 0.3);
+        warmLight.position.set(-4, 3, 8);
+        scene.add(warmLight);
+
+        const rimLight = new THREE.DirectionalLight(0x6644aa, 0.2);
+        rimLight.position.set(0, -3, -8);
+        scene.add(rimLight);
+
+        const heartLight = new THREE.PointLight(0xff4488, 0.4, 25);
+        heartLight.position.set(0, 0.5, 4);
+        scene.add(heartLight);
+
+        // =============================================
+        // 4. God Rays (أشعة ضوء)
+        // =============================================
+        function createGodRays() {
+            const group = new THREE.Group();
+            const rayCount = 10;
+
+            for (let i = 0; i < rayCount; i++) {
+                const angle = (i / rayCount) * Math.PI * 2;
+                const rayGeo = new THREE.PlaneGeometry(0.015, 1.5 + Math.random() * 2);
+                const rayMat = new THREE.MeshBasicMaterial({
+                    color: 0xd4af37,
+                    transparent: true,
+                    opacity: 0.015 + Math.random() * 0.02,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    side: THREE.DoubleSide
+                });
+                const ray = new THREE.Mesh(rayGeo, rayMat);
+                ray.position.set(Math.cos(angle) * 1.8, Math.sin(angle) * 0.25 + 0.4, -0.5);
+                ray.rotation.z = angle;
+                ray.rotation.x = 0.25;
+                group.add(ray);
+            }
+
+            return group;
+        }
+
+        const godRays = createGodRays();
+        scene.add(godRays);
+
+        // =============================================
+        // 5. نجوم مع تحسين الأداء
+        // =============================================
+        function createOptimizedStars() {
+            const count = 20000;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            const sizes = new Float32Array(count);
+
+            for (let i = 0; i < count; i++) {
+                const r = 40 + Math.random() * 250;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.08;
+                positions[i * 3 + 2] = r * Math.cos(phi);
+
+                const bright = 0.3 + Math.random() * 0.7;
+                const tint = Math.random();
+                if (tint < 0.25) {
+                    colors[i * 3] = bright * 0.9;
+                    colors[i * 3 + 1] = bright * 0.5;
+                    colors[i * 3 + 2] = bright * 0.3;
+                } else if (tint < 0.5) {
+                    colors[i * 3] = bright * 0.4;
+                    colors[i * 3 + 1] = bright * 0.3;
+                    colors[i * 3 + 2] = bright * 0.7;
+                } else if (tint < 0.75) {
+                    colors[i * 3] = bright * 0.7;
+                    colors[i * 3 + 1] = bright * 0.4;
+                    colors[i * 3 + 2] = bright * 0.5;
+                } else {
+                    colors[i * 3] = bright;
+                    colors[i * 3 + 1] = bright * 0.6;
+                    colors[i * 3 + 2] = bright * 0.8;
+                }
+
+                sizes[i] = 0.15 + Math.random() * 0.6;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(0.3, 'rgba(255,240,245,0.8)');
+            grad.addColorStop(0.7, 'rgba(230,210,240,0.3)');
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+            const texture = new THREE.CanvasTexture(canvas);
+
+            const material = new THREE.PointsMaterial({
+                size: 0.5,
+                map: texture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85,
+                sizeAttenuation: true
+            });
+
+            const points = new THREE.Points(geo, material);
+            points.userData.twinkleSpeeds = Array.from({ length: count }, () => 0.5 + Math.random() * 1.5);
+            return points;
+        }
+
+        const starField = createOptimizedStars();
+        scene.add(starField);
+
+        // =============================================
+        // 6. سديم محسن للأداء
+        // =============================================
+        function createOptimizedNebula() {
+            const group = new THREE.Group();
+
+            const nebulaColors = [
+                { color: 0x662288, pos: [-2.5, 0.8, -5], scale: [2.8, 0.5, 2.2], opacity: 0.04 },
+                { color: 0x8844aa, pos: [3, -0.4, -6], scale: [2.5, 0.4, 2.5], opacity: 0.035 },
+                { color: 0x9933aa, pos: [-1.5, 1.2, -7], scale: [3.2, 0.3, 2.8], opacity: 0.03 },
+                { color: 0x7733aa, pos: [2, 0.5, -4.5], scale: [2.2, 0.5, 1.8], opacity: 0.035 },
+                { color: 0x551188, pos: [0, -0.8, -8], scale: [3.8, 0.3, 3], opacity: 0.02 }
+            ];
+
+            for (const nc of nebulaColors) {
+                const cloudGeo = new THREE.SphereGeometry(2.5, 24, 24);
+                const cloudMat = new THREE.MeshPhongMaterial({
+                    color: nc.color,
+                    transparent: true,
+                    opacity: nc.opacity,
+                    emissive: nc.color,
+                    emissiveIntensity: 0.15,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false,
+                    side: THREE.DoubleSide
+                });
+                const cloud = new THREE.Mesh(cloudGeo, cloudMat);
+                cloud.scale.set(nc.scale[0], nc.scale[1], nc.scale[2]);
+                cloud.position.set(nc.pos[0], nc.pos[1], nc.pos[2]);
+                group.add(cloud);
+            }
+
+            // جزيئات السديم
+            const particleCount = 4000;
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount; i++) {
+                const r = 2 + Math.random() * 6;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                positions[i * 3] = Math.sin(phi) * Math.cos(theta) * r * 0.7;
+                positions[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * r * 0.12;
+                positions[i * 3 + 2] = Math.cos(phi) * r * 0.6;
+
+                const color = new THREE.Color(0x8844aa).lerp(new THREE.Color(0xff66aa), Math.random() * 0.5);
+                colors[i * 3] = color.r * 0.6;
+                colors[i * 3 + 1] = color.g * 0.4;
+                colors[i * 3 + 2] = color.b * 0.5;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const mat = new THREE.PointsMaterial({
+                size: 0.06,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.15,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                sizeAttenuation: true
+            });
+
+            group.add(new THREE.Points(geo, mat));
+
+            return group;
+        }
+
+        const nebula = createOptimizedNebula();
+        nebula.position.set(0, 0, -1);
+        scene.add(nebula);
+
+        // =============================================
+        // 7. مجرة محسنة للأداء
+        // =============================================
+        function createOptimizedGalaxy() {
+            const group = new THREE.Group();
+            const count = 25000;
+            const radius = 7;
+            const arms = 5;
+            const twist = 2.2;
+            const spread = 0.7;
+
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            const palette = [
+                new THREE.Color(0xd4af37),
+                new THREE.Color(0xff6699),
+                new THREE.Color(0xcc66cc),
+                new THREE.Color(0xff88aa),
+                new THREE.Color(0x88aaff),
+                new THREE.Color(0xaa66ff),
+                new THREE.Color(0xffaa77),
+                new THREE.Color(0xdd88cc)
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const arm = Math.floor(Math.random() * arms);
+                const angleOffset = (arm / arms) * Math.PI * 2;
+                const r = Math.pow(Math.random(), 0.45) * radius;
+                const spiral = r * twist + angleOffset;
+                const randOffset = (Math.random() - 0.5) * spread * (r * 0.15 + 0.6);
+
+                positions[i * 3] = Math.cos(spiral + randOffset) * r;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 0.4 * (1 - r / radius * 0.25);
+                positions[i * 3 + 2] = Math.sin(spiral + randOffset) * r;
+
+                const mix = r / radius;
+                const idx = Math.floor(mix * (palette.length - 1));
+                const next = Math.min(idx + 1, palette.length - 1);
+                const t = (mix * (palette.length - 1)) % 1;
+                const color = palette[idx].clone().lerp(palette[next], t);
+                color.multiplyScalar(0.5 + 0.6 * Math.random());
+
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(0.3, 'rgba(255,240,245,0.8)');
+            grad.addColorStop(0.6, 'rgba(230,200,240,0.4)');
+            grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+            const texture = new THREE.CanvasTexture(canvas);
+
+            const material = new THREE.PointsMaterial({
+                size: 0.2,
+                map: texture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85,
+                sizeAttenuation: true
+            });
+
+            group.add(new THREE.Points(geo, material));
+
+            // نجوم ساطعة
+            const brightCount = 400;
+            const brightPos = new Float32Array(brightCount * 3);
+            const brightCol = new Float32Array(brightCount * 3);
+
+            for (let i = 0; i < brightCount; i++) {
+                const r = 1.5 + Math.random() * 5.5;
+                const arm = Math.floor(Math.random() * arms);
+                const angle = (arm / arms) * Math.PI * 2 + r * twist + (Math.random() - 0.5) * 0.2;
+                brightPos[i * 3] = Math.cos(angle) * r;
+                brightPos[i * 3 + 1] = (Math.random() - 0.5) * 0.2;
+                brightPos[i * 3 + 2] = Math.sin(angle) * r;
+                const c = new THREE.Color(0xffeedd).lerp(new THREE.Color(0xff88aa), Math.random() * 0.5);
+                brightCol[i * 3] = c.r;
+                brightCol[i * 3 + 1] = c.g;
+                brightCol[i * 3 + 2] = c.b;
+            }
+
+            const brightGeo = new THREE.BufferGeometry();
+            brightGeo.setAttribute('position', new THREE.BufferAttribute(brightPos, 3));
+            brightGeo.setAttribute('color', new THREE.BufferAttribute(brightCol, 3));
+            const brightMat = new THREE.PointsMaterial({
+                size: 0.7,
+                map: texture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                vertexColors: true,
+                transparent: true,
+                sizeAttenuation: true
+            });
+            group.add(new THREE.Points(brightGeo, brightMat));
+
+            // نواة المجرة
+            const coreGeo = new THREE.SphereGeometry(0.5, 20, 20);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0xffcc88,
+                transparent: true,
+                opacity: 0.6
+            });
+            const core = new THREE.Mesh(coreGeo, coreMat);
+            group.add(core);
+
+            return group;
+        }
+
+        const galaxy = createOptimizedGalaxy();
+        galaxy.position.set(0, 0, -1.5);
+        galaxy.scale.set(1.2, 1.2, 1.2);
+        galaxy.rotation.x = 0.25;
+        galaxy.rotation.y = 0.5;
+        scene.add(galaxy);
+
+        // =============================================
+        // 8. نقطة الضوء الأولى
+        // =============================================
+        let firstLight = null;
+
+        function createFirstLight() {
+            const group = new THREE.Group();
+
+            const dotGeo = new THREE.SphereGeometry(0.08, 12, 12);
+            const dotMat = new THREE.MeshBasicMaterial({
+                color: 0xffdd77,
+                transparent: true,
+                opacity: 0
+            });
+            const dot = new THREE.Mesh(dotGeo, dotMat);
+            group.add(dot);
+
+            const haloGeo = new THREE.SphereGeometry(0.15, 12, 12);
+            const haloMat = new THREE.MeshBasicMaterial({
+                color: 0xff88aa,
+                transparent: true,
+                opacity: 0,
+                wireframe: true
+            });
+            const halo = new THREE.Mesh(haloGeo, haloMat);
+            group.add(halo);
+
+            // جزيئات حول النقطة
+            const particleCount = 150;
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount; i++) {
+                const r = 0.1 + Math.random() * 0.5;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                positions[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
+                positions[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * r * 0.3;
+                positions[i * 3 + 2] = Math.cos(phi) * r * 0.5;
+
+                const c = new THREE.Color(0xffdd77).lerp(new THREE.Color(0xff88aa), Math.random());
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const mat = new THREE.PointsMaterial({
+                size: 0.02,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0,
+                blending: THREE.AdditiveBlending,
+                sizeAttenuation: true
+            });
+
+            const particles = new THREE.Points(geo, mat);
+            group.add(particles);
+
+            group.position.set(0, 0, 0);
+            return group;
+        }
+
+        firstLight = createFirstLight();
+        scene.add(firstLight);
+
+        // =============================================
+        // 9. جزيئات متطايرة
+        // =============================================
+        function createFloatingSparkles(count = 80) {
+            const group = new THREE.Group();
+
+            for (let i = 0; i < count; i++) {
+                const size = 0.01 + Math.random() * 0.02;
+                const geo = new THREE.SphereGeometry(size, 6, 6);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color().setHSL(0.55 + Math.random() * 0.2, 0.7, 0.5),
+                    transparent: true,
+                    opacity: 0.2 + Math.random() * 0.3,
+                    blending: THREE.AdditiveBlending
+                });
+                const sparkle = new THREE.Mesh(geo, mat);
+                sparkle.position.set(
+                    (Math.random() - 0.5) * 18,
+                    (Math.random() - 0.5) * 8,
+                    (Math.random() - 0.5) * 12 - 2
+                );
+                sparkle.userData = {
+                    speed: 0.001 + Math.random() * 0.002,
+                    phase: Math.random() * Math.PI * 2
+                };
+                group.add(sparkle);
+            }
+
+            return group;
+        }
+
+        const floatingSparkles = createFloatingSparkles(80);
+        scene.add(floatingSparkles);
+
+        // =============================================
+        // 10. قلب رومانسي
+        // =============================================
+        const heartGroup = new THREE.Group();
+        let heartParticles, isHeartRevealed = false,
+            isJourney = false,
+            phaseIdx = 0;
+        let firstLightPhase = false;
+        const chText = document.getElementById('chText'),
+            chDesc = document.getElementById('chDesc'),
+            indicator = document.getElementById('indicator');
+
+        function createRomanticHeart() {
+            const count = 6000;
+            const positions = [];
+            const scale = 0.23;
+            const offsetY = -0.05;
+
+            for (let i = 0; i < count; i++) {
+                const t = Math.random() * Math.PI * 2;
+                const spread = 0.1 + Math.random() * 0.3;
+                const x = 16 * Math.pow(Math.sin(t), 3) * scale + (Math.random() - 0.5) * spread * 0.3;
+                let y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale + offsetY;
+                y += (Math.random() - 0.5) * spread * 0.35;
+                const z = (Math.random() - 0.5) * spread * 0.4;
+                positions.push(x, y, z);
+            }
+
+            const colors = new Float32Array(positions.length);
+            for (let i = 0; i < positions.length / 3; i++) {
+                const color = new THREE.Color(0xff2266).lerp(new THREE.Color(0xff88bb), Math.random() * 0.6);
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g * 0.3;
+                colors[i * 3 + 2] = color.b * 0.4;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(0.4, 'rgba(255,200,200,0.8)');
+            grad.addColorStop(0.8, 'rgba(255,150,150,0.4)');
+            grad.addColorStop(1, 'rgba(255,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+            const texture = new THREE.CanvasTexture(canvas);
+
+            const material = new THREE.PointsMaterial({
+                size: 0.32,
+                map: texture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                vertexColors: true,
+                transparent: true,
+                sizeAttenuation: true,
+                opacity: 0
+            });
+
+            return new THREE.Points(geo, material);
+        }
+
+        function createLoveText(char, xOff, yOff, size = 0.014) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, 200, 200);
+
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 95px "Great Vibes", "Playfair Display", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = '#fff';
+            ctx.shadowBlur = 30;
+            ctx.fillText(char, 100, 105);
+            ctx.shadowBlur = 0;
+
+            const data = ctx.getImageData(0, 0, 200, 200).data;
+            const pts = [];
+            for (let y = 0; y < 200; y++)
+                for (let x = 0; x < 200; x++) {
+                    if (data[(y * 200 + x) * 4] > 100) {
+                        pts.push(
+                            (x - 100) * size + xOff,
+                            -(y - 100) * size + yOff,
+                            (Math.random() - 0.5) * 0.04
+                        );
+                    }
+                }
+
+            const selected = [];
+            const targetCount = Math.min(1200, pts.length);
+            const step = Math.max(1, Math.floor(pts.length / targetCount));
+            for (let i = 0; i < pts.length && selected.length < targetCount * 3; i += step) {
+                selected.push(pts[i]);
+            }
+
+            const colors = new Float32Array(selected.length);
+            for (let i = 0; i < selected.length / 3; i++) {
+                const c = new THREE.Color(0xffdd77).lerp(new THREE.Color(0xff88aa), Math.random() * 0.4);
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(selected), 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const canvas2 = document.createElement('canvas');
+            canvas2.width = 64;
+            canvas2.height = 64;
+            const ctx2 = canvas2.getContext('2d');
+            const grad = ctx2.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255,255,255,1)');
+            grad.addColorStop(0.5, 'rgba(255,220,200,0.7)');
+            grad.addColorStop(1, 'rgba(255,200,100,0)');
+            ctx2.fillStyle = grad;
+            ctx2.fillRect(0, 0, 64, 64);
+            const texture = new THREE.CanvasTexture(canvas2);
+
+            const material = new THREE.PointsMaterial({
+                size: 0.45,
+                map: texture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                vertexColors: true,
+                transparent: true,
+                sizeAttenuation: true,
+                opacity: 0
+            });
+
+            return new THREE.Points(geo, material);
+        }
+
+        heartParticles = createRomanticHeart();
+        heartGroup.add(heartParticles);
+        heartGroup.position.set(0, 0.2, 2.8);
+        heartGroup.scale.set(1.8, 1.8, 1.8);
+        heartGroup.visible = false;
+        scene.add(heartGroup);
+
+        // =============================================
+        // 11. نظام الفصول
+        // =============================================
+        const phases = [
+            { name: 'الفصل الأول', desc: 'بداية الكون المظلم', dur: 4000 },
+            { name: 'الفصل الثاني', desc: 'ولادة الحب', dur: 1800 },
+            { name: 'الفصل الثالث', desc: 'رقصة الأرواح', dur: 1500 },
+            { name: 'الفصل الرابع', desc: 'قلب النور', dur: 1800 },
+            { name: 'الفصل الخامس', desc: 'حروف الضوء', dur: 2000 },
+            { name: 'الفصل السادس', desc: 'تاج المحبة', dur: 1500 },
+            { name: 'الفصل السابع', desc: 'مطر القلوب', dur: 1800 },
+            { name: 'الفصل الثامن', desc: 'لقاء الأبد', dur: 1800 },
+            { name: 'الفصل التاسع', desc: 'انفجار الحب', dur: 1800 },
+            { name: 'الفصل العاشر', desc: 'الخلود الأبدي', dur: 2000 }
+        ];
+
+        let loveTextParticles = [];
+
+        // =============================================
+        // 12. نظام الصفحات
+        // =============================================
+        function showPrincessPage() {
+            document.getElementById('royalPage').classList.remove('visible');
+            document.getElementById('royalPage').classList.add('hidden');
+            document.getElementById('princessPage').classList.add('show');
+        }
+
+        function startJourneyFromPrincess() {
+            document.getElementById('princessPage').classList.remove('show');
+            document.getElementById('princessPage').classList.add('hidden');
+            startJourney();
+        }
+
+        // =============================================
+        // 13. بدء الرحلة
+        // =============================================
+        function startJourney() {
+            isJourney = true;
+            indicator.classList.add('show');
+            document.getElementById('muteBtn').classList.add('show');
+
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.25;
+            audio.play().catch(() => {});
+
+            startFirstLightPhase();
+        }
+
+        // =============================================
+        // 14. الفصل الأول
+        // =============================================
+        function startFirstLightPhase() {
+            firstLightPhase = true;
+            chText.textContent = 'الفصل الأول';
+            chDesc.textContent = 'بداية الكون المظلم';
+
+            scene.background = new THREE.Color(0x020108);
+
+            setTimeout(() => {
+                let opacity = 0;
+                const dotInterval = setInterval(() => {
+                    opacity += 0.02;
+                    if (opacity >= 1) { opacity = 1;
+                        clearInterval(dotInterval); }
+                    firstLight.children.forEach(child => {
+                        child.material.opacity = opacity * 0.8;
+                    });
+                }, 50);
+
+                setTimeout(() => {
+                    let scale = 0;
+                    const expandInterval = setInterval(() => {
+                        scale += 0.005;
+                        if (scale >= 1) { scale = 1;
+                            clearInterval(expandInterval); }
+                        const s = 1 + scale * 8;
+                        firstLight.scale.set(s, s, s);
+
+                        const bgColor = new THREE.Color(0x020108);
+                        const targetColor = new THREE.Color(0x0a0515);
+                        const mix = Math.min(1, scale * 0.6);
+                        scene.background = bgColor.clone().lerp(targetColor, mix);
+                    }, 30);
+                }, 1000);
+
+                setTimeout(() => {
+                    firstLightPhase = false;
+
+                    let fadeOut = 1;
+                    const fadeInterval = setInterval(() => {
+                        fadeOut -= 0.02;
+                        if (fadeOut <= 0) { fadeOut = 0;
+                            clearInterval(fadeInterval); }
+                        firstLight.children.forEach(child => {
+                            child.material.opacity = fadeOut * 0.3;
+                        });
+                    }, 30);
+
+                    setTimeout(() => {
+                        nextPhase();
+                    }, 500);
+                }, 3000);
+
+            }, 500);
+        }
+
+        // =============================================
+        // 15. الانتقال للفصول التالية
+        // =============================================
+        function nextPhase() {
+            if (phaseIdx >= phases.length - 1) { showFinal(); return; }
+            phaseIdx++;
+            chText.textContent = phases[phaseIdx].name;
+            chDesc.textContent = phases[phaseIdx].desc;
+            executePhase(phaseIdx);
+            setTimeout(nextPhase, phases[phaseIdx].dur);
+        }
+
+        function executePhase(idx) {
+            switch (idx) {
+                case 1:
+                    createBirth();
+                    break;
+                case 2:
+                    createDance();
+                    break;
+                case 3:
+                    showHeart();
+                    break;
+                case 4:
+                    showLoveTextInsideHeart();
+                    break;
+                case 5:
+                    createCrown();
+                    break;
+                case 6:
+                    createRain();
+                    break;
+                case 7:
+                    createMeeting();
+                    break;
+                case 8:
+                    explodeHeart();
+                    break;
+                case 9:
+                    setTimeout(() => {
+                        showFinal();
+                        startHeartRain();
+                    }, 1000);
+                    break;
+            }
+        }
+
+        // =============================================
+        // 16. تأثيرات الفصول
+        // =============================================
+
+        function createBirth() {
+            const count = 1500,
+                pos = new Float32Array(count * 3),
+                col = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+                const r = 0.1 + Math.random() * 3.5,
+                    t = Math.random() * Math.PI * 2,
+                    p = Math.acos(2 * Math.random() - 1);
+                pos[i * 3] = Math.sin(p) * Math.cos(t) * r;
+                pos[i * 3 + 1] = Math.sin(p) * Math.sin(t) * r * 0.3;
+                pos[i * 3 + 2] = Math.cos(p) * r * 0.5;
+                const c = new THREE.Color(0xff6688).lerp(new THREE.Color(0xffaa88), Math.random());
+                col[i * 3] = c.r;
+                col[i * 3 + 1] = c.g;
+                col[i * 3 + 2] = c.b;
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            const mat = new THREE.PointsMaterial({ size: 0.1, vertexColors: true, transparent: true, opacity: 0.6,
+                blending: THREE.AdditiveBlending });
+            const exp = new THREE.Points(geo, mat);
+            exp.position.set(0, 0.2, -2);
+            scene.add(exp);
+            let f = 0;
+            const iv = setInterval(() => {
+                f++;
+                const p = exp.geometry.attributes.position.array;
+                for (let i = 0; i < p.length / 3; i++) { p[i * 3] *= 1.025;
+                    p[i * 3 + 1] *= 1.025;
+                    p[i * 3 + 2] *= 1.025; }
+                exp.geometry.attributes.position.needsUpdate = true;
+                exp.material.opacity = 0.6 * (1 - f / 35);
+                if (f >= 35) { clearInterval(iv);
+                    scene.remove(exp); }
+            }, 30);
+        }
+
+        function createDance() {
+            [
+                [-3.5, 0.7, -2.5],
+                [3.5, -0.4, -2],
+                [-2.5, -0.3, -3.5],
+                [2.5, 0.5, -3]
+            ].forEach(p => {
+                const g = createOptimizedGalaxy();
+                g.scale.set(0.08, 0.08, 0.08);
+                g.position.set(p[0], p[1], p[2]);
+                scene.add(g);
+                setTimeout(() => scene.remove(g), 1600);
+            });
+        }
+
+        function showHeart() {
+            heartGroup.visible = true;
+            let op = 0;
+            const iv = setInterval(() => { op += 0.02; if (op >= 1) { op = 1;
+                    clearInterval(iv); }
+                heartParticles.material.opacity = op; }, 25);
+            let s = 0;
+            const si = setInterval(() => { s += 0.01; if (s >= 1) { s = 1;
+                    clearInterval(si); }
+                const sc = 0.3 + s * 1.5;
+                heartGroup.scale.set(sc, sc, sc); }, 25);
+            isHeartRevealed = true;
+        }
+
+        function showLoveTextInsideHeart() {
+            const fullText = "I L❤️ you Omema";
+            const chars = fullText.split('');
+            const totalWidth = chars.length * 0.38;
+            const startX = -totalWidth / 2;
+
+            chars.forEach((char, index) => {
+                let displayChar = char;
+                let isHeart = false;
+                if (char === '❤️') {
+                    displayChar = '♥';
+                    isHeart = true;
+                }
+
+                const xPos = startX + index * 0.38;
+                const textPoints = createLoveText(displayChar, xPos, 0.0, isHeart ? 0.02 : 0.015);
+
+                if (isHeart) {
+                    textPoints.scale.set(1.4, 1.4, 1.4);
+                }
+
+                textPoints.material.opacity = 0;
+                heartGroup.add(textPoints);
+                loveTextParticles.push(textPoints);
+
+                setTimeout(() => {
+                    let op = 0;
+                    const fadeInterval = setInterval(() => {
+                        op += 0.04;
+                        if (op >= 1) { op = 1;
+                            clearInterval(fadeInterval); }
+                        textPoints.material.opacity = op;
+                    }, 25);
+                }, index * 180);
+            });
+        }
+
+        function createCrown() {
+            const pts = [];
+            for (let i = 0; i < 400; i++) {
+                const a = (i / 400) * Math.PI * 2;
+                const r = 0.9 + Math.sin(a * 6) * 0.12;
+                pts.push(Math.cos(a) * r, Math.sin(a) * r * 0.25 + 0.75, Math.sin(a * 4) * 0.08);
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3));
+            const mat = new THREE.PointsMaterial({ size: 0.16, color: 0xd4af37, transparent: true, opacity: 0,
+                blending: THREE.AdditiveBlending, sizeAttenuation: true });
+            const crown = new THREE.Points(geo, mat);
+            heartGroup.add(crown);
+            let op = 0;
+            const iv = setInterval(() => { op += 0.04; if (op >= 1) { op = 1;
+                    clearInterval(iv); }
+                crown.material.opacity = op; }, 25);
+            setTimeout(() => {
+                let p = 0;
+                const mi = setInterval(() => { p += 0.01; if (p >= 1) { p = 1;
+                        clearInterval(mi); }
+                    crown.position.y = 0.4 - p * 0.3; }, 25);
+            }, 700);
+        }
+
+        function createRain() {
+            const items = ['❤️', '💖', '💗', '✨', '🌹'];
+            for (let i = 0; i < 30; i++) {
+                const el = document.createElement('div');
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+                el.style.cssText =
+                    `position:absolute;left:${Math.random()*100}%;top:-10%;font-size:${1+Math.random()*2}rem;color:${['#ff88aa','#d4af37','#88aaff','#ff66aa','#dd88cc'][Math.floor(Math.random()*5)]};opacity:${0.2+Math.random()*0.4};pointer-events:none;z-index:40;transition:all ${3+Math.random()*4}s ease;text-shadow:0 0 40px currentColor`;
+                document.body.appendChild(el);
+                setTimeout(() => {
+                    el.style.top = (100 + Math.random() * 30) + '%';
+                    el.style.left = (parseFloat(el.style.left) + (Math.random() - 0.5) * 30) + '%';
+                    el.style.opacity = '0';
+                }, 200);
+                setTimeout(() => document.body.removeChild(el), 4000);
+            }
+        }
+
+        function createMeeting() {
+            for (let s = -1; s <= 1; s += 2) {
+                const pts = [];
+                for (let i = 0; i < 200; i++) {
+                    const t = (i / 200) * Math.PI * 2;
+                    const r = 0.35 + Math.sin(t * 4) * 0.05;
+                    pts.push(Math.cos(t) * r * 0.7 + s * 0.55, Math.sin(t) * r * 0.7 + 0.2, Math.sin(t * 3) * 0.04);
+                }
+                const geo = new THREE.BufferGeometry();
+                geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3));
+                const colors = new Float32Array(pts.length);
+                for (let i = 0; i < pts.length / 3; i++) {
+                    const c = s < 0 ? new THREE.Color(0xff88aa) : new THREE.Color(0x88aaff);
+                    colors[i * 3] = c.r;
+                    colors[i * 3 + 1] = c.g;
+                    colors[i * 3 + 2] = c.b;
+                }
+                geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+                const mat = new THREE.PointsMaterial({ size: 0.07, vertexColors: true, transparent: true, opacity: 0,
+                    blending: THREE.AdditiveBlending, sizeAttenuation: true });
+                const person = new THREE.Points(geo, mat);
+                person.position.set(s * 2.5, 0, 3);
+                scene.add(person);
+                let op = 0;
+                const iv = setInterval(() => { op += 0.02; if (op >= 0.5) { op = 0.5;
+                        clearInterval(iv); }
+                    person.material.opacity = op; }, 30);
+                setTimeout(() => {
+                    let p = 0;
+                    const mi = setInterval(() => {
+                        p += 0.01;
+                        if (p >= 1) { p = 1;
+                            clearInterval(mi); }
+                        const e = 1 - Math.pow(1 - p, 3);
+                        person.position.x = s * (2.5 - e * 3);
+                        person.position.y = e * 0.4;
+                    }, 30);
+                }, 400);
+            }
+        }
+
+        function explodeHeart() {
+            const pos = heartParticles.geometry.attributes.position.array;
+            const exploded = [];
+            for (let i = 0; i < pos.length / 3; i++) {
+                const idx = i * 3;
+                const dir = new THREE.Vector3(pos[idx], pos[idx + 1], pos[idx + 2]).normalize();
+                const sp = 0.04 + Math.random() * 0.08;
+                exploded.push({ x: pos[idx], y: pos[idx + 1], z: pos[idx + 2], vx: dir.x * sp, vy: dir.y * sp, vz: dir
+                        .z * sp });
+            }
+            const expGeo = new THREE.BufferGeometry();
+            const expPos = new Float32Array(pos);
+            expGeo.setAttribute('position', new THREE.BufferAttribute(expPos, 3));
+            const expMat = new THREE.PointsMaterial({ size: 0.25, color: 0xff4488, transparent: true, opacity: 0.7,
+                blending: THREE.AdditiveBlending });
+            const explosion = new THREE.Points(expGeo, expMat);
+            explosion.position.copy(heartGroup.position);
+            scene.add(explosion);
+            heartGroup.visible = false;
+
+            let f = 0;
+            const iv = setInterval(() => {
+                f++;
+                const p = explosion.geometry.attributes.position.array;
+                for (let i = 0; i < exploded.length; i++) {
+                    const e = exploded[i];
+                    e.x += e.vx;
+                    e.y += e.vy;
+                    e.z += e.vz;
+                    e.vx *= 0.99;
+                    e.vy *= 0.99;
+                    e.vz *= 0.99;
+                    p[i * 3] = e.x;
+                    p[i * 3 + 1] = e.y;
+                    p[i * 3 + 2] = e.z;
+                }
+                explosion.geometry.attributes.position.needsUpdate = true;
+                explosion.material.opacity = 0.7 * (1 - f / 45);
+                if (f >= 45) {
+                    clearInterval(iv);
+                    scene.remove(explosion);
+                    const ng = createOptimizedGalaxy();
+                    ng.scale.set(0.3, 0.3, 0.3);
+                    ng.position.set(0, 0.2, 1.2);
+                    scene.add(ng);
+                    let s = 0;
+                    const si = setInterval(() => { s += 0.01; if (s >= 1) { s = 1;
+                            clearInterval(si); }
+                        const sc = 0.3 + s * 0.7;
+                        ng.scale.set(sc, sc, sc); }, 30);
+                }
+            }, 30);
+        }
+
+        // =============================================
+        // 17. مطر القلوب
+        // =============================================
+        let rainActive = false;
+
+        function startHeartRain() {
+            if (rainActive) return;
+            rainActive = true;
+            const items = ['❤️', '💖', '💗', '✨', '🌹', '👑'];
+            const colors = ['#ff88aa', '#d4af37', '#ff66aa', '#ffdd77', '#dd88cc'];
+
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement('div');
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+                el.style.cssText =
+                    `position:fixed;left:${Math.random()*100}%;top:-10%;font-size:${1+Math.random()*2.8}rem;color:${colors[Math.floor(Math.random()*colors.length)]};opacity:${0.25+Math.random()*0.5};pointer-events:none;z-index:45;transition:all ${5+Math.random()*6}s cubic-bezier(0.77,0,0.18,1);text-shadow:0 0 50px currentColor`;
+                document.body.appendChild(el);
+
+                setTimeout(() => {
+                    el.style.top = (100 + Math.random() * 30) + '%';
+                    el.style.left = (parseFloat(el.style.left) + (Math.random() - 0.5) * 40) + '%';
+                    el.style.opacity = '0';
+                    el.style.transform = 'rotate(' + (Math.random() * 720) + 'deg) scale(0.5)';
+                }, 200);
+
+                setTimeout(() => {
+                    if (el.parentNode) document.body.removeChild(el);
+                }, 6500);
+            }
+
+            setTimeout(() => { rainActive = false; }, 6500);
+        }
+
+        // =============================================
+        // 18. المشهد النهائي
+        // =============================================
+        function showFinal() {
+            document.getElementById('finalScene').classList.add('show');
+            document.getElementById('restartBtn').classList.add('show');
+            indicator.classList.remove('show');
+            startHeartRain();
+        }
+
+        // =============================================
+        // 19. التحكم في الصوت
+        // =============================================
+        let isMuted = false;
+        const muteBtn = document.getElementById('muteBtn');
+        const audio = document.getElementById('bgMusic');
+
+        muteBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            audio.muted = isMuted;
+            muteBtn.textContent = isMuted ? '🔇' : '🔊';
+        });
+
+        // =============================================
+        // 20. الأزرار
+        // =============================================
+        document.getElementById('launchBtn').addEventListener('click', showPrincessPage);
+        document.getElementById('princessBtn').addEventListener('click', startJourneyFromPrincess);
+        document.getElementById('restartBtn').addEventListener('click', () => location.reload());
+
+        // =============================================
+        // 21. جزيئات البوابة
+        // =============================================
+        const gateParticles = document.getElementById('gateParticles');
+        for (let i = 0; i < 40; i++) {
+            const el = document.createElement('div');
+            el.className = 'gate-particle';
+            const s = Math.random() * 6 + 2;
+            el.style.cssText =
+                `width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*5}s;animation-duration:${4+Math.random()*4}s;opacity:${Math.random()*0.25+0.02}`;
+            gateParticles.appendChild(el);
+        }
+
+        // =============================================
+        // 22. إظهار الصفحة
+        // =============================================
+        setTimeout(() => {
+            document.getElementById('loadingScreen').classList.add('hidden');
+            document.getElementById('royalPage').classList.add('visible');
+        }, 2200);
+
+        // =============================================
+        // 23. التحكم
+        // =============================================
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.autoRotate = false;
+        controls.enableZoom = true;
+        controls.zoomSpeed = 0.4;
+        controls.enablePan = true;
+        controls.target.set(0, 0, 0);
+        controls.maxPolarAngle = Math.PI / 2.2;
+        controls.minDistance = 6;
+        controls.maxDistance = 35;
+
+        window.addEventListener('resize', () => {
+            const w = window.innerWidth,
+                h = window.innerHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+            composer.setSize(w, h);
+            fxaaPass.uniforms['resolution'].value.set(1 / w, 1 / h);
+        });
+
+        // =============================================
+        // 24. حلقة الرسم (محسنة للأداء)
+        // =============================================
+        let time = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            // دوران المجرة
+            galaxy.rotation.y += isJourney ? 0.0008 : 0.0004;
+
+            // نبض السديم الخفيف
+            const pulse = 1 + Math.sin(time * 0.5) * 0.015;
+            nebula.scale.set(pulse, pulse, pulse);
+
+            // دوران أشعة الضوء
+            godRays.rotation.y += 0.0003;
+
+            // وميض النجوم المحسن
+            const twinkleSpeeds = starField.userData.twinkleSpeeds;
+            if (twinkleSpeeds) {
+                const sizes = starField.geometry.attributes.size;
+                for (let i = 0; i < sizes.count; i++) {
+                    const twinkle = 0.5 + 0.5 * Math.sin(time * twinkleSpeeds[i] + i * 0.1);
+                    sizes.array[i] = (0.15 + (i % 8) * 0.06) * (0.6 + 0.4 * twinkle);
+                }
+                sizes.needsUpdate = true;
+            }
+
+            // حركة الجزيئات المتطايرة
+            floatingSparkles.children.forEach((sparkle, i) => {
+                const data = sparkle.userData;
+                sparkle.position.x += Math.sin(time * data.speed + data.phase) * 0.0008;
+                sparkle.position.y += Math.cos(time * data.speed * 0.7 + data.phase) * 0.0008;
+                const sc = 0.5 + 0.5 * Math.sin(time * data.speed * 1.5 + data.phase);
+                sparkle.scale.set(sc, sc, sc);
+                sparkle.material.opacity = 0.15 + 0.4 * sc;
+            });
+
+            // نقطة الضوء الأولى
+            if (firstLight && firstLightPhase) {
+                firstLight.rotation.y += 0.001;
+                firstLight.rotation.x += 0.0005;
+            }
+
+            // نبض القلب
+            if (heartGroup.visible && isJourney && !firstLightPhase) {
+                heartGroup.rotation.y += 0.0015;
+                const hp = 1 + Math.sin(time * 2) * 0.006;
+                heartGroup.scale.set(1.8 * hp, 1.8 * hp, 1.8 * hp);
+                heartLight.intensity = 0.4 + Math.sin(time * 2) * 0.15;
+            }
+
+            controls.update();
+            composer.render();
+        }
+
+        animate();
+
+        console.log('💫 مملكة القلب - Omema 💫');
+        console.log('❤️ أهدي هذا العمل إلى Omema - حبيبة الروح ❤️');
+        console.log('✨ تم تحسين الأداء والفخامة مع الحفاظ على المحتوى بالكامل ✨');
+    </script>
+</body>
+</html>
